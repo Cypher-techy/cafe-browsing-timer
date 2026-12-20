@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   CyberDeck design system - Universal Cybertech palette
+   Dark command-centre theme is the default for management screens;
+   the customer kiosk uses the light surface theme.
+   ========================================================================== */
+
+:root {
+  --cd-midnight: #080d1b;
+  --cd-deepnavy: #141d31;
+  --cd-cyan: #22d3ee;
+  --cd-blue: #3b82f6;
+  --cd-violet: #8b5cf6;
+  --cd-green: #34d399;
+  --cd-amber: #f59e0b;
+  --cd-red: #ef4444;
+  --cd-light: #f8fafc;
+  --cd-muted: #94a3b8;
+}
+
+* {
+  border-color: rgba(148, 163, 184, 0.12);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--cd-midnight);
+  color: #e2e8f0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Light theme (kiosk + optional light mode) */
+.theme-light {
+  background: var(--cd-light);
+  color: #0f172a;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-slate-700/40 bg-deepnavy;
+  }
+  .panel-light {
+    @apply rounded-lg border border-slate-200 bg-white;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-cyan-500 text-midnight hover:bg-cyan-400;
+  }
+  .btn-secondary {
+    @apply btn border border-slate-600 bg-slate-800/60 text-slate-200 hover:bg-slate-700/70;
+  }
+  .btn-danger {
+    @apply btn bg-red-500/90 text-white hover:bg-red-500;
+  }
+  .btn-success {
+    @apply btn bg-emerald-600 text-white hover:bg-emerald-500;
+  }
+  .btn-ghost {
+    @apply btn text-slate-300 hover:bg-slate-800/70;
+  }
+  .input {
+    @apply w-full rounded-md border border-slate-600/70 bg-slate-900/70 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500;
+  }
+  .input-light {
+    @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium uppercase tracking-wide text-slate-400;
+  }
+  .card-stat {
+    @apply panel flex flex-col gap-1 px-4 py-3.5;
+  }
+  .th {
+    @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-slate-400;
+  }
+  .td {
+    @apply px-3 py-2.5 text-sm text-slate-200;
+  }
+}
+
+/* Status dots */
+.dot {
+  @apply inline-block h-2 w-2 rounded-full;
+}
+.dot-live {
+  background: var(--cd-green);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+.dot-warning { background: var(--cd-amber); }
+.dot-critical { background: var(--cd-red); }
+.dot-idle { background: var(--cd-muted); }
+.dot-info { background: var(--cd-cyan); }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+/* Print (receipts) */
+@media print {
+  body { background: white !important; color: black !important; }
+  .no-print { display: none !important; }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}

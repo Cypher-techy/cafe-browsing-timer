@@ -1,0 +1,33 @@
+{
+  "name": "cyberdeck-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CyberDeck - Universal Cyber Cafe Management, Browsing Timer & Workstation Control Platform",
+  "workspaces": [
+    "packages/*",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build -w @cyberdeck/web",
+    "start": "npm run start -w @cyberdeck/web",
+    "db:start": "node scripts/db.mjs start",
+    "db:stop": "node scripts/db.mjs stop",
+    "db:status": "node scripts/db.mjs status",
+    "migrate": "node scripts/migrate.mjs",
+    "migrate:status": "node scripts/migrate.mjs --status",
+    "verify:db": "node scripts/verify-db.mjs",
+    "seed:demo": "node scripts/seed-demo.mjs",
+    "provision:admin": "node scripts/provision-admin.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "typecheck": "tsc -p apps/web --noEmit"
+  },
+  "devDependencies": {
+    "embedded-postgres": "19.0.0-beta.20",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.data/
+.env
+.env.local
+.env.*.local
+*.log
+coverage/
+dist/
+__pycache__/
+*.pyc
+.venv/
+apps/web/public/uploads/
+*.tsbuildinfo
+.DS_Store

@@ -1,0 +1,18 @@
+{
+  "name": "CyberDeck Operations",
+  "short_name": "CyberDeck",
+  "description": "Cyber cafe management dashboard - monitor workstations, approve payments and control sessions from your phone.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#080D1B",
+  "theme_color": "#080D1B",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
