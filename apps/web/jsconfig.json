@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./app/*"],
+      "@components/*": ["./components/*"],
+      "@lib/*": ["./lib/*"],
+      "@services/*": ["./services/*"],
+      "@cyberdeck/pricing-engine": ["../../packages/pricing-engine/src/index.ts"],
+      "@cyberdeck/security": ["../../packages/security/src/index.ts"],
+      "@cyberdeck/validation": ["../../packages/validation/src/index.ts"],
+      "@cyberdeck/shared-types": ["../../packages/shared-types/src/index.ts"],
+      "@features/*": ["./features/*"]
+    }
+  }
+}
